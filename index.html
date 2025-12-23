@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Галерея с эффектами jQuery UI</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        #gallery {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .thumbnail {
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .thumbnail:hover {
+            border-color: #007BFF;
+        }
+        #largeImage {
+            width: 400px;
+            height: 400px;
+            object-fit: contain;
+            border: 2px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Галерея изображений</h1>
+
+<img id="largeImage" src="5.jpg" alt="Большое изображение">
+
+<div id="gallery">
+    <img class="thumbnail" src="1.jpg" data-large="1.jpg" alt="">
+    <img class="thumbnail" src="2.jpg" data-large="2.jpg" alt="">
+    <img class="thumbnail" src="3.jpg" data-large="3.jpg" alt="">
+    <img class="thumbnail" src="4.jpg" data-large="4.jpg" alt="">
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script>
+$(document).ready(function() {
+    $(".thumbnail").hover(function() {
+        $(this).effect("highlight", {color: "#ffff99"}, 800);
+    });
+
+    $(".thumbnail").click(function() {
+        let newSrc = $(this).data("large");
+        $("#largeImage").hide("fade", 500, function() {
+            $(this).attr("src", newSrc).show("fade", 500);
+        });
+    });
+});
+</script>
+
+</body>
+</html>
